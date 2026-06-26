@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Кот-экзаменатор · ВПР 5 класс</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f7e9d7;
+            font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif;
+            padding: 16px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+            background: #fff6ea;
+            border-radius: 64px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 1px solid #f0dbc0;
+        }
+
+        .header {
+            background: #fae67a;
+            padding: 20px 16px 16px;
+            text-align: center;
+            border-bottom: 4px solid #e9b35f;
+        }
+
+        .avatar {
+            font-size: 70px;
+            cursor: pointer;
+            transition: 0.2s ease;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+        .avatar:active { transform: scale(0.9); }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .header h1 {
+            font-size: 26px;
+            color: #5a3e1b;
+            font-weight: 800;
+            margin-top: 8px;
+        }
+
+        .header p {
+            background: #fff0cc;
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-size: 12px;
+            color: #7a5a2e;
+            margin-top: 8px;
+        }
+
+        .select-btn {
+            background: #f3b33d;
+            border: none;
+            width: calc(100% - 32px);
+            margin: 20px 16px;
+            padding: 16px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 800;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #b4621a;
+            text-align: center;
+            transition: 0.05s linear;
+        }
+        .select-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #b4621a;
+        }
+
+        .subjects-panel {
+            display: none;
+            margin: 0 16px 16px 16px;
+            background: #fdf3e2;
+            border-radius: 48px;
+            padding: 8px;
+            animation: slideDown 0.3s ease;
+        }
+        .subjects-panel.show {
+            display: block;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .subject-item {
+            background: #faefdf;
+            border-radius: 40px;
+            padding: 14px 20px;
+            margin: 8px;
+            font-weight: 700;
+            font-size: 18px;
+            color: #5e411c;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.1s;
+        }
+        .subject-item:active {
+            background: #f5e2c6;
+            transform: scale(0.98);
+        }
+
+        .task-card {
+            background: #fff3e4;
+            border-radius: 48px;
+            margin: 16px;
+            padding: 20px;
+            border: 1px solid #f5dcb0;
+            animation: fadeInUp 0.4s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .task-text {
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            color: #2f2416;
+        }
+
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+        }
+        .fraction .numerator {
+            border-bottom: 1px solid #2f2416;
+            padding: 0 4px;
+        }
+        .fraction .denominator {
+            padding: 0 4px;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            border: 2px solid #f5d6a4;
+            border-radius: 60px;
+            background: white;
+            margin: 10px 0;
+            transition: 0.2s;
+        }
+        .answer-input:focus {
+            border-color: #f3b33d;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(243,179,61,0.2);
+        }
+
+        .check-btn {
+            background: #f3b33d;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #b4621a;
+            transition: 0.05s linear;
+        }
+        .check-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #b4621a;
+        }
+
+        .feedback {
+            margin-top: 16px;
+            padding: 12px;
+            background: #faeecf;
+            border-radius: 28px;
+            color: #5a3e1b;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .new-task-btn {
+            background: #dfcba4;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #4a3515;
+            margin-top: 12px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .new-task-btn:active {
+            transform: scale(0.97);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 11px;
+            color: #cbad7a;
+            background: #faf0e0;
+        }
+
+        .correct { color: #2e7d32; font-weight: bold; animation: celebrate 0.5s ease; }
+        .wrong { color: #c62828; font-weight: bold; animation: shake 0.3s ease; }
+        
+        @keyframes celebrate {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .star {
+            display: inline-block;
+            font-size: 20px;
+            animation: starPop 0.4s ease;
+        }
+        
+        @keyframes starPop {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.4); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Стили для модального окна пароля */
+        .password-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+        .password-modal {
+            background: #fff6ea;
+            border-radius: 64px;
+            padding: 32px 24px;
+            text-align: center;
+            max-width: 320px;
+            width: 85%;
+            border: 2px solid #f3b33d;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.3s ease;
+        }
+        .password-modal .cat-icon {
+            font-size: 64px;
+            margin-bottom: 12px;
+        }
+        .password-modal h3 {
+            color: #5a3e1b;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .password-modal input {
+            width: 100%;
+            padding: 14px;
+            font-size: 20px;
+            text-align: center;
+            border: 2px solid #f5d6a4;
+            border-radius: 60px;
+            background: white;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .password-modal button {
+            background: #f3b33d;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #b4621a;
+            transition: 0.05s linear;
+        }
+        .password-modal button:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #b4621a;
+        }
+        .error-msg {
+            color: #c62828;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+        .hidden-content {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="mainContent" class="container hidden-content">
+    <div class="header">
+        <div class="avatar" id="avatarEmoji">😺</div>
+        <h1>Кот-экзаменатор</h1>
+        <p>Паша, тренируйся по ВПР → кот проверит</p>
+    </div>
+
+    <button class="select-btn" id="selectBtn">📚 Выбрать предмет (ВПР 5 класс)</button>
+
+    <div class="subjects-panel" id="subjectsPanel">
+        <div class="subject-item" data-subject="math">🔢 Математика (ВПР)</div>
+        <div class="subject-item" data-subject="russian">📖 Русский язык (ВПР)</div>
+        <div class="subject-item" data-subject="literature">📚 Литература (ВПР)</div>
+        <div class="subject-item" data-subject="english">🇬🇧 Английский (ВПР)</div>
+        <div class="subject-item" data-subject="history">🏛️ История (ВПР)</div>
+        <div class="subject-item" data-subject="geography">🌍 География (ВПР)</div>
+        <div class="subject-item" data-subject="biology">🧬 Биология (ВПР)</div>
+        <div class="subject-item" data-subject="music">🎵 Музыка (ВПР)</div>
+        <div class="subject-item" data-subject="art">🎨 ИЗО (ВПР)</div>
+        <div class="subject-item" data-subject="technology">🛠️ Технология (ВПР)</div>
+    </div>
+
+    <div id="taskContainer"></div>
+
+    <div class="footer">⭐ ВПР 5 класс · Кот объяснит ошибки · Готовься на отлично!</div>
+</div>
+
+<script>
+    // ПАРОЛЬ (без подсказок)
+    const SECRET_PASSWORD = "2014";
+    
+    let currentSubject = null;
+    let currentTask = null;
+    let currentCorrectAnswer = null;
+    let currentExplanation = null;
+    let isUnlocked = false;
+
+    // БАНК ЗАДАНИЙ ТОЧНО ПО ВПР 5 КЛАСС
+    const tasksDB = {
+        math: [
+            { task: "Вычислите: 3/5 + 1/4 = ? (Ответ дайте в виде обыкновенной дроби)", answer: "17/20", explanation: "Приводим к знаменателю 20: 12/20 + 5/20 = 17/20" },
+            { task: "Найдите значение выражения: 24 : (3,5 − 1,5) × 2", answer: "24", explanation: "Сначала в скобках: 3,5−1,5=2; 24:2=12; 12×2=24" },
+            { task: "Сколько килограммов в 3/4 тонны?", answer: "750", explanation: "1 т = 1000 кг; 1000:4×3 = 750 кг" },
+            { task: "Решите уравнение: 5x + 12 = 47", answer: "7", explanation: "5x = 35; x = 7" },
+            { task: "Площадь прямоугольника 56 см², ширина 7 см. Найдите периметр.", answer: "30", explanation: "Длина = 56:7 = 8 см. P = 2×(7+8)=30 см" },
+            { task: "Вычислите: 0,7 × 0,3 = ?", answer: "0,21", explanation: "7×3=21, отделяем два знака → 0,21" },
+            { task: "Найдите среднее арифметическое чисел: 12, 15, 18, 21", answer: "16,5", explanation: "(12+15+18+21)=66; 66:4=16,5" },
+            { task: "Сколько процентов составляет число 9 от числа 45?", answer: "20", explanation: "9:45=0,2 → 20%" },
+            { task: "Объём куба равен 125 см³. Найдите ребро куба.", answer: "5", explanation: "5×5×5=125, ребро = 5 см" },
+            { task: "Турист прошёл 12 км, что составляет 3/8 всего маршрута. Какова длина маршрута?", answer: "32", explanation: "12 : 3 × 8 = 32 км" }
+        ],
+        russian: [
+            { task: "В каком слове пропущена буква «и»? выт_рать, заб_рать, отп_реть, ум_рать (напиши слово)", answer: "забирать", explanation: "Чередование -бер-/-бир-: перед суффиксом А пишем И" },
+            { task: "Вставь букву: к_сание (косание/касание)", answer: "касание", explanation: "Корень -кас- без суффикса А? Нет, здесь -кас- + -а- → пишем А" },
+            { task: "В каком слове пишется Ъ? об_езд, в_юга, сем_я, вороб_и", answer: "объезд", explanation: "После приставки на согласный перед Е, Ё, Ю, Я" },
+            { task: "Укажи спряжение глагола «смотреть»", answer: "2", explanation: "Глагол-исключение на -еть, относится ко 2 спряжению" },
+            { task: "Как пишется НЕ с глаголом? (не)здоровится", answer: "слитно", explanation: "Без НЕ не употребляется" },
+            { task: "Найди слово с чередующейся гласной в корне: росток, растущий, отрасль (напиши)", answer: "растущий", explanation: "Корень -раст-/-ращ- (растущий)" },
+            { task: "Определи падеж существительного: идти по улице", answer: "дательный", explanation: "Вопрос «по чему?» → Д.п." },
+            { task: "Вставь букву: ц_ркуль", answer: "и", explanation: "В корне после Ц пишем И (искл: цыган, цыпленок)" },
+            { task: "В каком слове на конце пишется мягкий знак? луч?, мяч?, ноч?, смерч?", answer: "ночь", explanation: "Сущ. 3 склонения ж.р. → ночь" },
+            { task: "Замени фразеологизм одним словом: «бить баклуши»", answer: "бездельничать", explanation: "Ничего не делать" }
+        ],
+        literature: [
+            { task: "Кто автор сказки «Царевна-лягушка» (в обработке)?", answer: "народ", explanation: "Русская народная сказка" },
+            { task: "Как звали главного героя рассказа «Васюткино озеро»?", answer: "Васютка", explanation: "В.П. Астафьев, мальчик Василий" },
+            { task: "Из какого произведения строки: «Скажи-ка, дядя, ведь не даром...»?", answer: "Бородино", explanation: "М.Ю. Лермонтов «Бородино»" },
+            { task: "Кто написал рассказ «Муму»?", answer: "Тургенев", explanation: "Иван Сергеевич Тургенев" },
+            { task: "Как звали собачку из рассказа «Муму»?", answer: "Муму", explanation: "Собачка, которую утопил Герасим" },
+            { task: "Кто автор «Кавказского пленника»?", answer: "Толстой", explanation: "Лев Николаевич Толстой" },
+            { task: "Как звали мальчика из рассказа «Крестьянские дети»?", answer: "Влас", explanation: "Н.А. Некрасов, также подходит «маленький мужичок»" },
+            { task: "Кто написал сказку «Чёрная курица, или Подземные жители»?", answer: "Погорельский", explanation: "Антоний Погорельский" },
+            { task: "Что такое эпитет?", answer: "образное определение", explanation: "Например: «золотая осень», «хрустальный воздух»" },
+            { task: "Кто автор стихотворения «У Лукоморья дуб зелёный»?", answer: "Пушкин", explanation: "Александр Сергеевич Пушкин" }
+        ],
+        english: [
+            { task: "Переведи на английский: «Я делаю уроки сейчас»", answer: "i am doing my homework now", explanation: "Present Continuous для действия в момент речи" },
+            { task: "Поставь глагол в Past Simple: They (to go) to the zoo yesterday.", answer: "went", explanation: "Неправильный глагол go → went" },
+            { task: "Вставь артикль: This is ... orange.", answer: "an", explanation: "Перед гласным звуком — an" },
+            { task: "Напиши множественное число: child", answer: "children", explanation: "Исключение" },
+            { task: "Как спросить «Сколько тебе лет?»", answer: "how old are you", explanation: "Стандартная фраза" },
+            { task: "Переведи: Она читает книгу каждое воскресенье.", answer: "she reads a book every sunday", explanation: "Present Simple для регулярных действий" },
+            { task: "Вставь: He ... (play) football now.", answer: "is playing", explanation: "Present Continuous: He is playing" },
+            { task: "Как будет на английском «мой любимый предмет»?", answer: "my favourite subject", explanation: "British spelling: favourite" },
+            { task: "Напиши отрицание: I like apples.", answer: "i don't like apples", explanation: "don't = do not" },
+            { task: "Переведи: кот на диване", answer: "the cat is on the sofa", explanation: "Предлог on + sofa" }
+        ],
+        history: [
+            { task: "В каком году произошло крещение Руси?", answer: "988", explanation: "Князь Владимир Святославич" },
+            { task: "Кто написал «Повесть временных лет»?", answer: "нестор", explanation: "Монах Киево-Печерского монастыря" },
+            { task: "Как звали древнегреческого бога морей?", answer: "посейдон", explanation: "Брат Зевса" },
+            { task: "Назовите столицу Византийской империи.", answer: "константинополь", explanation: "Сейчас Стамбул" },
+            { task: "В каком году началась Великая Отечественная война?", answer: "1941", explanation: "22 июня 1941 года" },
+            { task: "Кто был первым русским царём?", answer: "иван грозный", explanation: "Иван IV Васильевич (венчан в 1547 г.)" },
+            { task: "Назовите главный торговый путь Древней Руси.", answer: "из варяг в греки", explanation: "От Балтики до Чёрного моря" },
+            { task: "Что означает слово «демократия»?", answer: "власть народа", explanation: "Demos — народ, kratos — власть" },
+            { task: "Где произошло Ледовое побоище?", answer: "чудское озеро", explanation: "1242 год, Александр Невский" },
+            { task: "Кто основал Москву?", answer: "юрий долгорукий", explanation: "Первое упоминание 1147 г." }
+        ],
+        geography: [
+            { task: "Как называется линия, делящая Землю на Северное и Южное полушария?", answer: "экватор", explanation: "0° широты" },
+            { task: "Какой материк самый жаркий?", answer: "африка", explanation: "Находится в экваториальных широтах" },
+            { task: "Назовите самый глубокий океан.", answer: "тихий", explanation: "Марианская впадина 11022 м" },
+            { task: "Как называется модель Земли?", answer: "глобус", explanation: "Уменьшенное объёмное изображение" },
+            { task: "Какая страна занимает первое место по площади?", answer: "россия", explanation: "17,1 млн км²" },
+            { task: "Назовите самую длинную реку в России.", answer: "лена", explanation: "4400 км (но с притоками — Обь, Енисей, Лена)" },
+            { task: "Какое озеро самое глубокое в мире?", answer: "байкал", explanation: "Максимальная глубина 1642 м" },
+            { task: "Как называются огромные участки суши, окружённые водой?", answer: "материки", explanation: "Их 6: Евразия, Африка, Сев. Америка, Юж. Америка, Австралия, Антарктида" },
+            { task: "В каком направлении дует западный ветер?", answer: "с запада на восток", explanation: "Название указывает откуда дует" },
+            { task: "Какая пустыня находится в Африке?", answer: "сахара", explanation: "Крупнейшая жаркая пустыня" }
+        ],
+        biology: [
+            { task: "Какая наука изучает растения?", answer: "ботаника", explanation: "От греч. «ботане» — росток, трава" },
+            { task: "Какая часть цветка участвует в опылении?", answer: "тычинка", explanation: "Содержит пыльцу" },
+            { task: "Какие животные впадают в спячку?", answer: "медведь", explanation: "Также ёж, сурок, барсук" },
+            { task: "Сколько камер в сердце человека?", answer: "4", explanation: "2 предсердия, 2 желудочка" },
+            { task: "Как называется процесс образования органических веществ на свету?", answer: "фотосинтез", explanation: "Характерен для растений" },
+            { task: "Какие организмы называют всеядными?", answer: "всеядные", explanation: "Едят и растения, и животных (свинья, крыса, человек)" },
+            { task: "Назови орган дыхания у рыб.", answer: "жабры", explanation: "Позволяют дышать растворённым кислородом" },
+            { task: "Как называются животные, которые рождают живых детёнышей и вскармливают их молоком?", answer: "млекопитающие", explanation: "Класс позвоночных животных" },
+            { task: "Какая птица не умеет летать?", answer: "страус", explanation: "Африканский страус — самая крупная птица" },
+            { task: "Что такое экосистема?", answer: "сообщество организмов и среда обитания", explanation: "Взаимосвязь живого и неживого" }
+        ],
+        music: [
+            { task: "Кто написал балет «Щелкунчик»?", answer: "чайковский", explanation: "Пётр Ильич Чайковский" },
+            { task: "Сколько струн у домры?", answer: "3", explanation: "Трёхструнная домра" },
+            { task: "Какой русский композитор написал «Картинки с выставки»?", answer: "мусоргский", explanation: "Модест Петрович Мусоргский" },
+            { task: "Назови самый низкий мужской голос.", answer: "бас", explanation: "Бас, баритон, тенор" },
+            { task: "Кто автор «Лунной сонаты»?", answer: "бетховен", explanation: "Людвиг ван Бетховен" }
+        ],
+        art: [
+            { task: "Кто написал картину «Три богатыря»?", answer: "васнецов", explanation: "Виктор Михайлович Васнецов" },
+            { task: "Как называются краски, разводимые водой?", answer: "акварель", explanation: "От лат. aqua — вода" },
+            { task: "Что такое натюрморт?", answer: "изображение неодушевлённых предметов", explanation: "Фрукты, цветы, посуда" },
+            { task: "Кто написал «Утро в сосновом лесу»?", answer: "шишкин", explanation: "Иван Иванович Шишкин (медведей писал Савицкий)" }
+        ],
+        technology: [
+            { task: "Какой инструмент используют для выпиливания по дереву?", answer: "лобзик", explanation: "Ручной или электрический" },
+            { task: "Из какого волокна делают лён?", answer: "льна", explanation: "Лён-долгунец" },
+            { task: "Как называется чертёж детали в трёх проекциях?", answer: "эскиз", explanation: "Технический рисунок с размерами" },
+            { task: "Что используют для измерения длины?", answer: "линейка", explanation: "Также рулетка, метр" }
+        ]
+    };
+
+    function normalizeAnswer(answer) {
+        return answer.toLowerCase().trim()
+            .replace(/[.,!?;:]/g, '')
+            .replace(/\s+/g, ' ')
+            .replace(/ё/g, 'е');
+    }
+
+    function getRandomTask(subjectId) {
+        const tasks = tasksDB[subjectId];
+        if (!tasks || tasks.length === 0) {
+            return { task: "Мяу... заданий пока нет, но Паша может спросить кота! 😸", answer: "", explanation: "Попроси учителя" };
+        }
+        const randomIndex = Math.floor(Math.random() * tasks.length);
+        return tasks[randomIndex];
+    }
+
+    function generateTask(subjectId) {
+        const taskData = getRandomTask(subjectId);
+        currentTask = taskData.task;
+        currentCorrectAnswer = taskData.answer;
+        currentExplanation = taskData.explanation;
+        showTaskUI();
+    }
+
+    function showTaskUI() {
+        const taskContainer = document.getElementById('taskContainer');
+        let taskHtml = currentTask;
+        taskHtml = taskHtml.replace(/(\d+)\/(\d+)/g, (match, num, den) => {
+            return `<span class="fraction"><span class="numerator">${num}</span><span class="denominator">${den}</span></span>`;
+        });
+        
+        taskContainer.innerHTML = `
+            <div class="task-card">
+                <div class="task-text">📌 ${taskHtml}</div>
+                <input type="text" id="answerInput" class="answer-input" placeholder="Напиши ответ, Паша... Кот проверит!">
+                <button class="check-btn" onclick="checkAnswer()">🐱 Проверить по ВПР</button>
+                <div id="feedbackDiv" class="feedback">🐾 Напиши ответ и нажми "Проверить"</div>
+                <button class="new-task-btn" onclick="generateTask('${currentSubject}')">🔄 Следующее задание ВПР</button>
+            </div>
+        `;
+    }
+
+    function celebrateWithStars() {
+        const feedbackDiv = document.getElementById('feedbackDiv');
+        if (!feedbackDiv) return;
+        const stars = ['⭐', '✨', '🌟', '🎉', '🏆'];
+        let starHtml = '<div style="margin-top:10px;">';
+        for (let i = 0; i < 5; i++) {
+            starHtml += `<span class="star">${stars[Math.floor(Math.random() * stars.length)]}</span>`;
+        }
+        starHtml += '</div>';
+        feedbackDiv.innerHTML += starHtml;
+    }
+
+    function checkAnswer() {
+        const inputEl = document.getElementById('answerInput');
+        const userAnswer = inputEl?.value.trim() || "";
+        const feedbackDiv = document.getElementById('feedbackDiv');
+        
+        if (!userAnswer) {
+            feedbackDiv.innerHTML = "🐱 Паша, напиши ответ в поле! Без ответа кот не проверит.";
+            return;
+        }
+        
+        const isCorrect = normalizeAnswer(userAnswer) === normalizeAnswer(currentCorrectAnswer);
+        
+        if (isCorrect) {
+            feedbackDiv.innerHTML = `🐱 <span class="correct">✅ Абсолютно верно, Паша! ${currentExplanation ? ' ' + currentExplanation : ''}</span>`;
+            celebrateWithStars();
+            if (window.speechSynthesis) {
+                let msg = new SpeechSynthesisUtterance("Молодец, Паша! ВПР сдашь на отлично!");
+                msg.lang = "ru-RU";
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(msg);
+            }
+        } else {
+            feedbackDiv.innerHTML = `🐱 <span class="wrong">😿 Не расстраивайся, Паша! Правильный ответ: «${currentCorrectAnswer}». ${currentExplanation ? ' ' + currentExplanation : 'Запомни и в следующий раз получится!'}</span>`;
+            if (window.speechSynthesis) {
+                let msg = new SpeechSynthesisUtterance("Почти получилось! Посмотри объяснение кота.");
+                msg.lang = "ru-RU";
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(msg);
+            }
+        }
+    }
+
+    // Парольная защита
+    function showPasswordPrompt() {
+        const overlay = document.createElement('div');
+        overlay.className = 'password-overlay';
+        overlay.innerHTML = `
+            <div class="password-modal">
+                <div class="cat-icon">🔐😺</div>
+                <h3>Введите пароль</h3>
+                <input type="password" id="passwordInput" placeholder="Пароль" autocomplete="off">
+                <button id="unlockBtn">Разблокировать</button>
+                <div id="passError" class="error-msg"></div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+        
+        const input = overlay.querySelector('#passwordInput');
+        const btn = overlay.querySelector('#unlockBtn');
+        const errorDiv = overlay.querySelector('#passError');
+        
+        function tryUnlock() {
+            if (input.value === SECRET_PASSWORD) {
+                isUnlocked = true;
+                overlay.remove();
+                document.getElementById('mainContent').classList.remove('hidden-content');
+                // Активируем интерфейс после разблокировки
+                if (currentSubject) generateTask(currentSubject);
+            } else {
+                errorDiv.textContent = '❌ Неверный пароль! Доступ закрыт.';
+                input.value = '';
+                input.focus();
+                if (window.speechSynthesis) {
+                    let msg = new SpeechSynthesisUtterance("Неверный пароль, Паша!");
+                    msg.lang = "ru-RU";
+                    window.speechSynthesis.cancel();
+                    window.speechSynthesis.speak(msg);
+                }
+            }
+        }
+        
+        btn.onclick = tryUnlock;
+        input.onkeypress = (e) => { if (e.key === 'Enter') tryUnlock(); };
+        input.focus();
+    }
+
+    // Инициализация: показываем парольный экран, скрываем основной контент
+    document.getElementById('mainContent').classList.add('hidden-content');
+    showPasswordPrompt();
+
+    // Обработчики для предметов (будут активны после разблокировки)
+    function initApp() {
+        const selectBtn = document.getElementById('selectBtn');
+        const subjectsPanel = document.getElementById('subjectsPanel');
+        
+        selectBtn.onclick = () => {
+            subjectsPanel.classList.toggle('show');
+        };
+        
+        document.querySelectorAll('.subject-item').forEach(item => {
+            item.onclick = () => {
+                const subjectId = item.getAttribute('data-subject');
+                currentSubject = subjectId;
+                subjectsPanel.classList.remove('show');
+                generateTask(subjectId);
+            };
+        });
+        
+        // Анимация кота
+        let isBlinking = false;
+        setInterval(() => {
+            if (!isBlinking && document.getElementById('avatarEmoji')) {
+                isBlinking = true;
+                const avatar = document.getElementById('avatarEmoji');
+                avatar.style.animation = 'none';
+                avatar.style.transform = 'scaleY(0.1)';
+                setTimeout(() => {
+                    if (avatar) {
+                        avatar.style.transform = 'scaleY(1)';
+                        avatar.style.animation = 'float 3s ease-in-out infinite';
+                    }
+                    isBlinking = false;
+                }, 100);
+            }
+        }, 4000);
+        
+        document.getElementById('avatarEmoji')?.addEventListener('click', () => {
+            if (window.speechSynthesis) {
+                let msg = new SpeechSynthesisUtterance("Мяу! Выбери предмет и тренируйся по заданиям ВПР, Паша!");
+                msg.lang = "ru-RU";
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(msg);
+            }
+        });
+    }
+    
+    // Ждём, пока DOM загрузится, но основное уже скрыто. Подключаем обработчики после разблокировки.
+    window.addEventListener('DOMContentLoaded', () => {
+        // Перехватим инициализацию после ввода пароля
+        const unlockInterval = setInterval(() => {
+            if (isUnlocked) {
+                clearInterval(unlockInterval);
+                initApp();
+            }
+        }, 100);
+    });
+</script>
+</body>
+</html>
